@@ -1,0 +1,17 @@
+{
+  "name": "villain-workshop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline canvas-based custom villain component workshop",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:render": "node scripts/build.mjs && node tests/render-regression.cjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.100"
+  }
+}

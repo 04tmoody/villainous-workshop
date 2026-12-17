@@ -1,0 +1,62 @@
+<div class="workshop-page realm-page" id="realmView" hidden>
+ <div class="page-title realm-page-title">
+  <div><div class="realm-heading-row"><h2>Realm</h2><div class="realm-side-switch" role="group" aria-label="Realm side"><button id="realmFrontSide" type="button" class="active" aria-pressed="true">Front</button><button id="realmBackSide" type="button" aria-pressed="false">Back</button></div></div><p id="realmDimensions">4 locations · 4500 × 1275 px</p></div>
+  <div class="page-actions realm-page-actions"><span id="realmCountControls" class="realm-count-controls"><label for="realmCount">Locations</label><input id="realmCount" type="number" min="1" max="8" value="4"></span><button id="realmExport">Export Realm Front PNG</button></div>
+ </div>
+ <div id="realmPreviewBox" class="realm-preview-box">
+  <canvas id="realmCanvas" width="4500" height="1275" aria-label="Live Realm board preview"></canvas>
+  <div id="realmSelection" aria-hidden="true"></div>
+ </div>
+ <div id="realmTabs" class="realm-tabs" aria-label="Select a Realm panel"></div>
+ <div class="realm-editor-grid" id="realmFrontEditor">
+  <div id="realmPanelEditor" class="realm-editor-card">
+   <div class="realm-editor-heading"><h3 id="realmEditorTitle">Villain panel</h3><div class="page-actions" id="realmReorder" hidden><button class="secondary" id="realmMoveLeft" aria-label="Move location left">←</button><button class="secondary" id="realmMoveRight" aria-label="Move location right">→</button></div></div>
+   <div id="realmPortraitFields">
+    <label for="realmName">Villain name (synced with project)</label><input id="realmName" maxlength="160">
+    <label for="realmObjective">Objective</label><textarea id="realmObjective" rows="4" placeholder="Describe this villain’s objective" maxlength="2000"></textarea>
+    <div class="pair"><div><label for="realmUpperLabel">Label above objective (optional)</label><input id="realmUpperLabel" maxlength="120"></div><div><label for="realmLowerLabel">Label below objective (optional)</label><input id="realmLowerLabel" maxlength="120"></div></div>
+   </div>
+   <div id="realmLocationFields" hidden>
+    <label for="realmLocationName">Location name</label><input id="realmLocationName" maxlength="160">
+    <label for="realmSubtitle">Subtitle (optional)</label><input id="realmSubtitle" maxlength="240" placeholder="Unlock condition or other information">
+    <label class="checkline"><input type="checkbox" id="realmLocked"> Starts locked (show lock token)</label>
+    <div class="realm-action-columns">
+     <div><h4>Upper actions</h4><div id="realmUpperActions"></div><button type="button" class="secondary realm-add-action" id="realmAddUpper">+ Add action</button></div>
+     <div><h4>Lower actions</h4><div id="realmLowerActions"></div><button type="button" class="secondary realm-add-action" id="realmAddLower">+ Add action</button></div>
+    </div>
+   </div>
+   <fieldset class="realm-artwork"><legend>Artwork</legend><label for="realmArtwork">Upload artwork for this panel</label><input id="realmArtwork" type="file" accept="image/*"><small id="realmArtworkStatus"></small><div class="buttons"><button class="secondary" id="realmClearArt">Remove artwork</button></div>
+    <div class="realm-sliders"><div><label for="realmZoom">Zoom</label><input id="realmZoom" type="range" min="1" max="4" step=".01" value="1"></div><div><label for="realmX">Horizontal position</label><input id="realmX" type="range" min="-100" max="100" value="0"></div><div><label for="realmY">Vertical position</label><input id="realmY" type="range" min="-100" max="100" value="0"></div></div>
+   </fieldset>
+  </div>
+  <div class="realm-editor-card realm-appearance">
+   <h3>Realm appearance</h3>
+   <details id="realmColorsDetails"><summary>Colors</summary>
+    <label class="checkline"><input id="realmOverrideColors" type="checkbox"> Override inherited project colors</label>
+    <div id="realmColorFields" hidden><div class="realm-color-grid"><div><label for="realmBg">Background</label><input type="color" id="realmBg"></div><div><label for="realmGold">Border</label><input type="color" id="realmGold"></div><div><label for="realmInk">Text</label><input type="color" id="realmInk"></div></div></div>
+   </details>
+   <details open><summary>Action backgrounds</summary>
+    <div class="realm-overlay-controls"><div><label for="realmUpperColor">Upper area</label><input type="color" id="realmUpperColor"></div><div><div class="control-line"><label for="realmUpperOpacity">Opacity</label><output id="realmUpperOpacityValue">30%</output></div><input type="range" id="realmUpperOpacity" min="0" max="100" value="30"></div></div>
+    <small>Action circles automatically use the solid Realm background color.</small>
+   </details>
+   <details><summary>Corner ornaments (front and back)</summary><label class="checkline"><input type="checkbox" id="realmOverrideOrnament"> Override inherited ornaments</label>
+    <div id="realmOrnamentFields" hidden>
+      <label for="realmOrnamentMode">Design</label><select id="realmOrnamentMode"><option value="none">None</option><option value="angular">Angular flourish</option><option value="scroll">Curved flourish</option><option value="custom">Custom upload</option></select>
+      <label for="realmOrnamentUpload">Transparent top-left ornament</label><input id="realmOrnamentUpload" type="file" accept="image/png,image/svg+xml,image/webp"><small id="realmOrnamentStatus"></small>
+      <div id="realmOrnamentAdjustments" hidden><label for="realmOrnamentOrientation">Other corners</label><select id="realmOrnamentOrientation"><option value="mirror">Mirror horizontally and vertically</option><option value="rotate">Rotate in 90° increments</option></select>
+       <div class="control-line"><label for="realmOrnamentSize">Size</label><output id="realmOrnamentSizeValue"></output></div><input id="realmOrnamentSize" type="range" min="25" max="170" value="96">
+       <div class="control-line"><label for="realmOrnamentInset">Inset</label><output id="realmOrnamentInsetValue"></output></div><input id="realmOrnamentInset" type="range" min="-20" max="35" value="-1">
+       <label class="checkline"><input type="checkbox" id="realmAutoOrnamentTrim"> Auto trim</label>
+       <div id="realmManualTrim" hidden><label for="realmOrnamentCutH">Horizontal cutback</label><input id="realmOrnamentCutH" type="range" min="0" max="210" value="0"><label for="realmOrnamentCutV">Vertical cutback</label><input id="realmOrnamentCutV" type="range" min="0" max="210" value="0"></div>
+      </div>
+    </div>
+   </details>
+   <small>Action icons and custom ornaments use the project’s shared asset library. Change shared defaults in Villain Settings.</small>
+  </div>
+ </div>
+ <div id="realmBackEditor" class="realm-editor-card realm-back-editor" hidden>
+  <h3>Villain quote</h3>
+  <label for="realmQuote">Quote</label><textarea id="realmQuote" rows="4" maxlength="2000" placeholder="Enter a quote for your villain"></textarea>
+  <small>Text is automatically centered, italicized and fitted. Quotation marks are added automatically. The back shares the Realm’s colors and corner ornaments.</small>
+ </div>
+</div>

@@ -1,0 +1,5 @@
+.workshop-dialog{border:1px solid #c9bca4;border-radius:11px;background:var(--paper,#f6f0e4);color:#302b22;max-width:min(490px,calc(100vw - 32px));width:100%;padding:22px;box-shadow:0 12px 40px #0004}
+.workshop-dialog::backdrop{background:#191d18a6}.workshop-dialog h3{font:25px Georgia,serif;margin:0 0 16px}.workshop-dialog form{margin:0}.workshop-dialog input,.workshop-dialog select{width:100%;box-sizing:border-box}.workshop-dialog-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}.workshop-dialog .danger-outline{background:transparent;border:1px solid #a55949;color:#963e30}.workshop-dialog p{margin:4px 0 12px}
+.nav-extra-decks{width:auto;max-width:min(230px,70vw);font-size:13px;padding:8px 12px;border:1px solid #c9bca4;border-radius:6px;background:#f6f0e4;color:#4b4437}.nav-extra-decks.active{background:#343d2c;color:#fff;border-color:#343d2c}
+#backExtraDecks{width:auto;max-width:min(220px,65vw);font-size:13px;background:#e2d9c7;border-color:#bba98b;padding:6px 8px;color:#403b2e}
+

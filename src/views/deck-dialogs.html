@@ -1,0 +1,17 @@
+<dialog id="deckDetailsDialog" class="workshop-dialog" aria-labelledby="deckDetailsTitle">
+ <form id="deckDetailsForm">
+  <h3 id="deckDetailsTitle">Add deck</h3>
+  <label for="customDeckName">Deck name</label><input id="customDeckName" maxlength="80" required placeholder="e.g. Special deck">
+  <div class="pair"><div><label for="customDeckTarget">Target card count</label><input id="customDeckTarget" type="number" min="1" max="999" value="15" required></div><div><label for="customDeckMode">Card style</label><select id="customDeckMode"><option value="villain">Villain style</option><option value="fate">Fate style (ivory)</option></select></div></div>
+  <small>Style sets the default background, text color, and new-card values. Colors and ornaments can be overridden in Deck overrides.</small>
+  <small id="deckDetailsError" role="alert" class="error" hidden></small>
+  <div class="workshop-dialog-actions"><button type="button" class="danger-outline" id="deleteCustomDeck" hidden>Delete deck</button><div class="page-actions"><button type="button" class="secondary" id="cancelDeckDetails">Cancel</button><button type="submit" id="saveDeckDetails">Create deck</button></div></div>
+ </form>
+</dialog>
+<dialog id="moveDeckDialog" class="workshop-dialog" aria-labelledby="moveDeckTitle">
+ <form id="moveDeckForm">
+  <h3 id="moveDeckTitle">Move card</h3><p id="moveDeckCardName"></p>
+  <label for="moveDeckDestination">Destination deck</label><select id="moveDeckDestination" required></select>
+  <div class="workshop-dialog-actions"><div></div><div class="page-actions"><button type="button" class="secondary" id="cancelMoveDeck">Cancel</button><button type="submit">Move card</button></div></div>
+ </form>
+</dialog>

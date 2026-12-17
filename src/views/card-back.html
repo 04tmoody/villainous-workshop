@@ -1,0 +1,52 @@
+<div class="workshop-page back-page" id="backView" hidden>
+ <div class="page-title back-page-title">
+  <div><div class="realm-heading-row"><h2>Card back</h2><div class="realm-side-switch" role="group" aria-label="Deck"><button id="backVillain" type="button" aria-pressed="true">Villain</button><button id="backFate" type="button" aria-pressed="false">Fate</button><select id="backExtraDecks" aria-label="Additional deck backs" hidden><option value="">Additional decks</option></select></div></div><p id="backSubtitle">Shared artwork · 750 × 1050 px</p></div>
+  <div class="page-actions"><button id="backReturn" class="secondary">Back to deck</button><button id="backExport">Export back PNG</button></div>
+ </div>
+ <div class="back-workspace">
+  <div class="back-preview">
+   <div class="back-toolrow"><button id="backUndo" class="secondary" title="Undo (Ctrl+Z)">Undo</button><button id="backRedo" class="secondary" title="Redo (Ctrl+Shift+Z)">Redo</button><label class="checkline"><input type="checkbox" id="backGuides" checked> Guides</label><label class="checkline"><input type="checkbox" id="backSnap" checked> Snap</label></div>
+   <canvas id="backCanvas" width="750" height="1050" aria-label="Card back artwork preview. Select and drag an element, or use the layer controls."></canvas>
+   <small>Drag to position. Drag a corner to scale, or the top handle to rotate. Guides and handles do not export.</small>
+  </div>
+  <div class="back-panel">
+   <label id="backIndependentLabel" class="checkline" hidden><input id="backIndependent" type="checkbox"> <span id="backIndependentText">Independent Fate artwork</span></label>
+   <div class="back-pane"><div class="realm-editor-heading"><h3>Artwork layers</h3><div class="page-actions"><button id="backAdd">Add image</button><button class="secondary" id="backAddFull">Add full artwork</button></div></div>
+    <input id="backUpload" type="file" accept="image/png,image/webp,image/svg+xml,.png,.webp,.svg" multiple hidden>
+    <small id="backUploadStatus" role="status">Upload transparent images. Artwork automatically uses the border color.</small>
+    <div id="backLayerList" class="back-layer-list" aria-label="Artwork layers"></div>
+   </div>
+   <div id="backSelectedControls" class="back-pane" hidden>
+    <div class="realm-editor-heading"><h3>Selected layer</h3><div class="page-actions"><button id="backDuplicate" class="secondary">Duplicate</button><button id="backDelete" class="secondary">Delete</button></div></div>
+    <label for="backLayerName">Layer name</label><input id="backLayerName" maxlength="100">
+    <div class="pair"><div><label for="backX">Center X</label><input id="backX" type="number" min="-750" max="1500" step="1"></div><div><label for="backY">Center Y</label><input id="backY" type="number" min="-1050" max="2100" step="1"></div></div>
+    <div class="back-control-label"><label for="backSize">Size (longest side)</label><output id="backSizeValue"></output></div><input id="backSize" type="range" min="5" max="1800" step="1">
+    <div class="back-control-label"><label for="backAngle">Rotation</label><output id="backAngleValue"></output></div><input id="backAngle" type="range" min="-180" max="180" step="1">
+    <div class="page-actions back-small-buttons"><button id="backFit" class="secondary">Fit to artwork area</button><button id="backCenterX" class="secondary">Center horizontally</button><button id="backCenterY" class="secondary">Center vertically</button></div>
+    <div class="pair"><div><label for="backSymmetry">Symmetry</label><select id="backSymmetry"><option value="none">None</option><option value="lr">Left / right</option></select></div><div class="back-flips"><label class="checkline"><input id="backFlipX" type="checkbox"> Flip horizontally</label><label class="checkline"><input id="backFlipY" type="checkbox"> Flip vertically</label></div></div>
+    <label for="backStrokeMode">Stroke weight</label><select id="backStrokeMode"><option value="match">Match border (approximate)</option><option value="original">Original</option></select>
+    <div class="back-control-label"><label for="backStrokeAdjust">Manual stroke adjustment</label><output id="backStrokeValue"></output></div><input id="backStrokeAdjust" type="range" min="-4" max="4" step="0.25" value="0">
+    <small id="backStrokeInfo">Stroke adjustments are nondestructive.</small>
+   </div>
+   <div class="back-pane">
+    <details id="backAppearance"><summary>Appearance overrides</summary>
+     <label class="checkline"><input type="checkbox" id="backOverrideColors"> Override inherited colors</label>
+     <div id="backColorFields" class="realm-color-grid" hidden><div><label for="backBg">Background</label><input type="color" id="backBg"></div><div><label for="backGold">Border / artwork</label><input type="color" id="backGold"></div><div><label for="backInk">Name</label><input type="color" id="backInk"></div></div>
+     <label class="checkline"><input type="checkbox" id="backOverrideOrnament"> Override inherited corner ornaments</label>
+     <div id="backOrnamentFields" hidden>
+      <label for="backOrnamentMode">Design</label><select id="backOrnamentMode"><option value="none">None</option><option value="angular">Angular flourish</option><option value="scroll">Curved flourish</option><option value="custom">Custom upload</option></select>
+      <label for="backOrnamentUpload">Transparent top-left ornament</label><input id="backOrnamentUpload" type="file" accept="image/png,image/webp,image/svg+xml">
+      <small id="backOrnamentStatus"></small>
+      <div id="backOrnamentAdjust" hidden>
+       <label for="backOrnamentOrientation">Other corners</label><select id="backOrnamentOrientation"><option value="mirror">Mirror horizontally and vertically</option><option value="rotate">Rotate by 90°</option></select>
+       <div class="back-control-label"><label for="backOrnamentSize">Size</label><output id="backOrnamentSizeValue"></output></div><input id="backOrnamentSize" type="range" min="25" max="170">
+       <div class="back-control-label"><label for="backOrnamentInset">Inset</label><output id="backOrnamentInsetValue"></output></div><input id="backOrnamentInset" type="range" min="-20" max="35">
+       <label class="checkline"><input id="backAutoTrim" type="checkbox"> Automatic border cutbacks</label>
+       <div id="backManualTrim" hidden><label for="backCutH">Horizontal cutback</label><input id="backCutH" type="range" min="0" max="210"><label for="backCutV">Vertical cutback</label><input id="backCutV" type="range" min="0" max="210"></div>
+      </div>
+     </div>
+    </details>
+   </div>
+  </div>
+ </div>
+</div>

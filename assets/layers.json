@@ -1,0 +1,126 @@
+{
+  "villainTexture": {
+    "path": "assets/textures/villainTexture.jpg",
+    "mime": "image/jpeg"
+  },
+  "frame": {
+    "path": "assets/frames/frame.png",
+    "mime": "image/png"
+  },
+  "costFill": {
+    "path": "assets/frames/costFill.png",
+    "mime": "image/png"
+  },
+  "costOutline": {
+    "path": "assets/frames/costOutline.png",
+    "mime": "image/png"
+  },
+  "strengthFill": {
+    "path": "assets/frames/strengthFill.png",
+    "mime": "image/png"
+  },
+  "strengthOutline": {
+    "path": "assets/frames/strengthOutline.png",
+    "mime": "image/png"
+  },
+  "fateTexture": {
+    "path": "assets/textures/fateTexture.jpg",
+    "mime": "image/jpeg"
+  },
+  "strengthFate": {
+    "path": "assets/frames/strengthFate.png",
+    "mime": "image/png"
+  },
+  "actionFate": {
+    "path": "assets/action-icons/actionFate.png",
+    "mime": "image/png"
+  },
+  "actionVanquish": {
+    "path": "assets/action-icons/actionVanquish.png",
+    "mime": "image/png"
+  },
+  "actionDiscard": {
+    "path": "assets/action-icons/actionDiscard.png",
+    "mime": "image/png"
+  },
+  "actionPlay": {
+    "path": "assets/action-icons/actionPlay.png",
+    "mime": "image/png"
+  },
+  "actionMoveHero": {
+    "path": "assets/action-icons/actionMoveHero.png",
+    "mime": "image/png"
+  },
+  "actionMoveAlly": {
+    "path": "assets/action-icons/actionMoveAlly.png",
+    "mime": "image/png"
+  },
+  "actionActivate": {
+    "path": "assets/action-icons/actionActivate.png",
+    "mime": "image/png"
+  },
+  "actionGain1": {
+    "path": "assets/action-icons/actionGain1.png",
+    "mime": "image/png"
+  },
+  "actionGain2": {
+    "path": "assets/action-icons/actionGain2.png",
+    "mime": "image/png"
+  },
+  "actionGain3": {
+    "path": "assets/action-icons/actionGain3.png",
+    "mime": "image/png"
+  },
+  "realmTexture": {
+    "path": "assets/textures/realmTexture.jpg",
+    "mime": "image/jpeg"
+  },
+  "realmLocationFrame": {
+    "path": "assets/frames/realmLocationFrame.png",
+    "mime": "image/png"
+  },
+  "realmSeam": {
+    "path": "assets/frames/realmSeam.png",
+    "mime": "image/png"
+  },
+  "realmUpperMask": {
+    "path": "assets/frames/realmUpperMask.png",
+    "mime": "image/png"
+  },
+  "realmObjectiveFrame": {
+    "path": "assets/frames/realmObjectiveFrame.png",
+    "mime": "image/png"
+  },
+  "realmObjectiveDivider": {
+    "path": "assets/frames/realmObjectiveDivider.png",
+    "mime": "image/png"
+  },
+  "realmLockSmall": {
+    "path": "assets/symbols/realmLockSmall.png",
+    "mime": "image/png"
+  },
+  "realmLockLarge": {
+    "path": "assets/symbols/realmLockLarge.png",
+    "mime": "image/png"
+  },
+  "realmBackFrame": {
+    "path": "assets/frames/realmBackFrame.png",
+    "mime": "image/png"
+  },
+  "realmBackOpenQuote": {
+    "path": "assets/symbols/realmBackOpenQuote.png",
+    "mime": "image/png"
+  },
+  "realmBackCloseQuote": {
+    "path": "assets/symbols/realmBackCloseQuote.png",
+    "mime": "image/png"
+  },
+  "cardBackFate": {
+    "path": "assets/textures/cardBackFate.jpg",
+    "mime": "image/jpeg"
+  },
+  "cardBackTexture": {
+    "path": "assets/textures/cardBackTexture.jpg",
+    "mime": "image/jpeg"
+  }
+}

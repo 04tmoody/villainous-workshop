@@ -1,0 +1,51 @@
+{
+  "scripts": [
+    "src/core/canvas-state.js",
+    "src/editors/card-types.js",
+    "src/renderers/typography.js",
+    "src/core/template-assets.js",
+    "src/renderers/ornaments.js",
+    "src/editors/action-icons.js",
+    "src/renderers/card.js",
+    "src/core/project.js",
+    "src/core/assets.js",
+    "src/core/appearance.js",
+    "src/renderers/card-preview.js",
+    "src/editors/decks.js",
+    "src/editors/card.js",
+    "src/core/navigation.js",
+    "src/core/zip.js",
+    "src/core/project-format.js",
+    "src/core/export.js",
+    "src/core/storage.js",
+    "src/editors/card-events.js",
+    "src/core/realm-model.js",
+    "src/renderers/realm.js",
+    "src/renderers/realm-back.js",
+    "src/editors/realm.js",
+    "src/core/card-back-model.js",
+    "src/renderers/card-back.js",
+    "src/editors/card-back.js",
+    "src/core/decks.js",
+    "src/editors/deck-management.js",
+    "src/main.js"
+  ],
+  "styles": [
+    "src/styles/fonts.css",
+    "src/styles/base.css",
+    "src/styles/workshop.css",
+    "src/styles/realm.css",
+    "src/styles/card-back.css",
+    "src/styles/dialogs.css"
+  ],
+  "views": [
+    "src/views/header.html",
+    "src/views/overview.html",
+    "src/views/deck.html",
+    "src/views/deck-dialogs.html",
+    "src/views/card-back.html",
+    "src/views/realm.html",
+    "src/views/card-editor.html",
+    "src/views/status.html"
+  ]
+}
