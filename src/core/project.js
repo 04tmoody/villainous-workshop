@@ -7,6 +7,7 @@ const CARD_KEYS=['name','type','secondaryType','cost','strength','rules','zoom',
 const copy=x=>JSON.parse(JSON.stringify(x));
 const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
 const bounded=(v,min,max,fallback=min)=>Number.isFinite(+v)?Math.min(max,Math.max(min,Math.round(+v))):fallback;
+const boundedDecimal=(v,min,max,fallback=min)=>Number.isFinite(+v)?Math.min(max,Math.max(min,+v)):fallback;
 const color=(v,fallback)=>validColor(v)?v:fallback;
 const textField=(v,fallback='',max=10000)=>typeof v==='string'?v.slice(0,max):fallback;
 const defaultOrnament=()=>({ornamentMode:'none',ornamentOrientation:'mirror',ornamentSize:'96',ornamentInset:'-1',ornamentCutH:'0',ornamentCutV:'0',ornamentInnerCutH:'0',ornamentInnerCutV:'0',autoOrnamentTrim:true,separateInnerTrim:false,asset:null});

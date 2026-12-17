@@ -125,6 +125,8 @@ test('tokens and tiles normalize and round-trip front/back designs', async () =>
     const packed=encodeProject(snapshot()),result=await decodeProject(packed);
     assert.equal(result.tiles[0].preset,'circle');assert.equal(result.tiles[0].templateId,'builtin-circle');assert.equal(result.tiles[0].quantity,3);assert.equal(result.tiles[0].backMode,'independent');assert.equal(result.tiles[0].front.symbol,'★');assert.equal(result.tiles[0].back.title,'Obstacle back');assert.equal(result.assets['tile-art'],'data:image/png;base64,iVBORw0KGgo=');
     const rectangle=defaultTile('rectangle');assert.equal(rectangle.backMode,'independent');assert.equal(tileTemplateSide(rectangle,'front').layout,'rectangle');assert.equal(tileTemplateSide(rectangle,'back').layout,'goal');
+    project.tileTemplates.push({id:'template-decimal',name:'Decimal template',basePreset:'rectangle',separateBack:true,front:{layout:'custom',geometry:'rounded',colorMode:'villain',frame:'none',elements:[{id:'element-0',type:'border',x:.42,y:.08,w:.54,h:.76}]},back:{layout:'custom',geometry:'rounded',colorMode:'villain',frame:'none',elements:[]}});
+    const templateResult=await decodeProject(encodeProject(snapshot())),savedTemplate=templateResult.tileTemplates[0];assert.equal(savedTemplate.front.elements[0].x,.42);assert.equal(savedTemplate.front.elements[0].w,.54);assert.equal(savedTemplate.front.elements[0].color,project.settings.colors.gold);
   })()`);
 });
 
