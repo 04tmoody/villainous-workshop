@@ -1,8 +1,10 @@
 {
   "scripts": [
     "src/core/canvas-state.js",
+    "src/core/tile-model.js",
     "src/editors/card-types.js",
     "src/renderers/typography.js",
+    "src/renderers/tile.js",
     "src/core/template-assets.js",
     "src/renderers/ornaments.js",
     "src/editors/action-icons.js",
@@ -14,6 +16,7 @@
     "src/editors/decks.js",
     "src/editors/card.js",
     "src/core/navigation.js",
+    "src/editors/tiles.js",
     "src/core/zip.js",
     "src/core/project-format.js",
     "src/core/export.js",
@@ -46,6 +49,7 @@
     "src/views/card-back.html",
     "src/views/realm.html",
     "src/views/card-editor.html",
+    "src/views/tiles.html",
     "src/views/status.html"
   ]
 }

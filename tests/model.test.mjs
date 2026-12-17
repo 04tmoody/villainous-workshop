@@ -117,6 +117,17 @@ test('deck gallery searches, filters, sorts and preserves deck order', () => {
   `);
 });
 
+test('tokens and tiles normalize and round-trip front/back designs', async () => {
+  const run = setup();
+  await run(`(async()=>{
+    const tile=defaultTile('circle');tile.name='Obstacle';tile.quantity=3;tile.backMode='independent';tile.front.symbol='★';tile.front.art='tile-art';tile.back.title='Obstacle back';
+    project.assets['tile-art']='data:image/png;base64,iVBORw0KGgo=';project.tiles.push(tile);
+    const packed=encodeProject(snapshot()),result=await decodeProject(packed);
+    assert.equal(result.tiles[0].preset,'circle');assert.equal(result.tiles[0].templateId,'builtin-circle');assert.equal(result.tiles[0].quantity,3);assert.equal(result.tiles[0].backMode,'independent');assert.equal(result.tiles[0].front.symbol,'★');assert.equal(result.tiles[0].back.title,'Obstacle back');assert.equal(result.assets['tile-art'],'data:image/png;base64,iVBORw0KGgo=');
+    const rectangle=defaultTile('rectangle');assert.equal(rectangle.backMode,'independent');assert.equal(tileTemplateSide(rectangle,'front').layout,'rectangle');assert.equal(tileTemplateSide(rectangle,'back').layout,'goal');
+  })()`);
+});
+
 test('portable project ZIP round-trip preserves named decks, assets, quotes and back artwork', async () => {
   const run = setup();
   await run(`(async()=>{
