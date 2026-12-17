@@ -120,8 +120,8 @@ function renderRealm(target=realmCanvas){
  // The objective and optional label bands use the same recolored texture.
  const fill=(x,y,w,h)=>{ctx.fillStyle=colors.bg;ctx.fillRect(x,y,w,h);realmTexture(ctx,[x,y,w,h])};
  fill(65,791,574,429);
- if(r.upperLabel.trim()){fill(65,748,574,43);realmText(ctx,r.upperLabel.toUpperCase(),352,769,560,43,colors.ink)}
- if(r.lowerLabel.trim()){fill(65,1220,574,55);realmText(ctx,r.lowerLabel.toUpperCase(),352,1247,560,43,colors.ink)}
+ if(r.upperLabel.trim()){fill(65,748,574,43);realmText(ctx,r.upperLabel.toUpperCase(),352,781,560,43,colors.ink)}
+ if(r.lowerLabel.trim()){fill(65,1220,574,55);realmText(ctx,r.lowerLabel.toUpperCase(),352,1237,560,43,colors.ink)}
  realmDrawObjectiveFrame(ctx,colors.gold);
  if(layers.realmObjectiveDivider)ctx.drawImage(tintedLayer('realmObjectiveDivider',colors.gold),110,944);else{ctx.strokeStyle=colors.gold;ctx.beginPath();ctx.moveTo(110,956);ctx.lineTo(597,956);ctx.stroke()}
  const villain=(project.name.trim()||'Villain Name').toUpperCase();realmText(ctx,villain+"'S",354,866,480,50,colors.ink);realmText(ctx,'OBJECTIVE',354,916,480,50,colors.ink);

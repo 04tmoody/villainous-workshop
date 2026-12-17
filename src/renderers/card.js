@@ -7,7 +7,9 @@ function drawCardTitle(name,A,divider,usePSD){
     const words=name.trim().split(/\s+/);
     if(words.length>1){
       // Two balanced lines within the existing title band; the divider never moves.
-      const available=Math.max(20,divider-8-(A+43)),maxSize=Math.min(defaultSize,Math.floor(available/1.94));
+      // Leave a little breathing room above and below wrapped titles so the
+      // glyphs stay inside the calibrated title band.
+      const available=Math.max(20,divider-8-(A+43)),maxSize=Math.min(defaultSize,Math.floor(available/2.08));
       let best=null;
       for(let i=1;i<words.length;i++){
         const a=words.slice(0,i).join(' '),b=words.slice(i).join(' ');
@@ -23,7 +25,7 @@ function drawCardTitle(name,A,divider,usePSD){
   while(size>1&&lines.some(l=>g.measureText(l).width>maxW)){size--;g.font=fontSpec(size,titleFont)}
   if(lines.length===2)leading=size*.95;
   g.fillStyle=val('ink');g.textAlign='center';g.textBaseline='middle';
-  const centerY=lines.length===2?Math.min(divider-8-size*.5-leading/2,Math.max(A+43+size*.5+leading/2,center)):center;
+  const centerY=lines.length===2?Math.min(divider-8-size*.5-leading/2,Math.max(A+43+size*.5+leading/2,center))+1:center;
   lines.forEach((l,i)=>g.fillText(l,W/2,centerY+(i-(lines.length-1)/2)*leading,maxW));
   return {lines,size};
 }
