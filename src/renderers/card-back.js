@@ -101,8 +101,6 @@ function backDrawFrame(ctx,deck,co,name){
 function renderCardBack(deck,target=backCanvas){
  if(target.width!==W)target.width=W;if(target.height!==H)target.height=H;const ctx=target.getContext('2d'),co=backColors(deck);
  ctx.clearRect(0,0,W,H);ctx.fillStyle=co.bg;ctx.fillRect(0,0,W,H);
- ctx.save();const texture=deckMode(deck)==='fate'?layers.cardBackFate:layers.cardBackTexture;
- if(texture){ctx.globalCompositeOperation=deckMode(deck)==='fate'?'multiply':'soft-light';ctx.globalAlpha=.92;ctx.drawImage(texture,0,0,W,H)}ctx.restore();
  ctx.save();ctx.beginPath();ctx.rect(BACK_ART.x,BACK_ART.y,BACK_ART.w,BACK_ART.h);ctx.clip();for(const l of backLayers(deck))backDrawArtwork(ctx,l,co.gold);ctx.restore();
  backDrawFrame(ctx,deck,co,project.name);return target
 }

@@ -36,8 +36,7 @@ function realmQuoteMarkColor(bg){
 function renderRealmBack(target=realmCanvas){
  if(target.width!==REALM_W)target.width=REALM_W;if(target.height!==REALM_H)target.height=REALM_H;
  const ctx=target.getContext('2d'),colors=effectiveRealmColors();
- ctx.clearRect(0,0,REALM_W,REALM_H);ctx.fillStyle=colors.bg;ctx.fillRect(0,0,REALM_W,REALM_H);
- realmTexture(ctx,[0,0,REALM_W,REALM_H]);
+ ctx.clearRect(0,0,REALM_W,REALM_H);if(!printRenderOptions?.transparent){ctx.fillStyle=colors.bg;ctx.fillRect(0,0,REALM_W,REALM_H);realmTexture(ctx,[0,0,REALM_W,REALM_H]);}
  realmDrawBackFrame(ctx,colors.gold);
  const layout=realmBackQuoteLayout(ctx,realmData().back?.quote);if(!layout)return target;
  const {size,lineH,lines,widths}=layout,cx=949,firstY=637.5-(lines.length-1)*lineH/2;

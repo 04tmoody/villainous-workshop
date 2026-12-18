@@ -1,0 +1,10 @@
+<div class="workshop-page print-workspace" id="printView" hidden>
+ <div class="page-title"><div><h2>Printable PDF</h2><p>Prepare cards, realms, and tiles for US Letter printing.</p></div><button class="secondary" id="closePrintWorkspace" type="button">Back</button></div>
+ <fieldset class="print-options"><legend>Print options</legend>
+  <div class="pair"><div><label><input type="checkbox" id="printCards" checked> Cards</label><label><input type="checkbox" id="printRealms" checked> Realms</label><label><input type="checkbox" id="printTiles" checked> Tokens and tiles</label></div><div><label><input type="checkbox" id="printBacks"> Include backs</label><label><input type="checkbox" id="printSeparate"> Separate decks and component types</label><label><input type="checkbox" id="printCropMarks" checked> Crop marks</label></div></div>
+  <div class="pair"><div><label><input type="checkbox" id="printTransparent"> Remove textures and colored backgrounds</label><label><input type="checkbox" id="printArtwork" checked> Include artwork</label></div><div><label for="printTileScale">Tile print size</label><select id="printTileScale"><option value="2.5">2.5 inch maximum</option><option value="1.75">1.75 inch maximum</option><option value="1.25">1.25 inch maximum</option></select></div></div>
+  <small>Cards print 9 per US Letter page at 2.5 × 3.5 inches. Fronts and backs are grouped into separate pages for duplex printing.</small>
+  <div class="buttons"><button id="buildPrintPreview" type="button">Update preview</button><button id="printPdf" type="button">Print / Save PDF</button></div>
+ </fieldset>
+ <div id="printPreview" class="print-preview" aria-live="polite"></div>
+</div>

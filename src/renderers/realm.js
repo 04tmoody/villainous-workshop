@@ -35,7 +35,7 @@ function realmWrappedObjective(ctx,text,x,top,w,h,ink){
 function realmRounded(ctx,x,y,w,h,r){r=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath()}
 function realmImageSize(im){return {w:im?.naturalWidth||im?.width||0,h:im?.naturalHeight||im?.height||0}}
 function realmArtwork(ctx,art,x,y,w,h,round=0,label='Artwork'){
- ctx.save();if(round)realmRounded(ctx,x,y,w,h,round);else{ctx.beginPath();ctx.rect(x,y,w,h)}ctx.clip();
+ ctx.save();if(printRenderOptions?.artwork===false){ctx.restore();return}if(round)realmRounded(ctx,x,y,w,h,round);else{ctx.beginPath();ctx.rect(x,y,w,h)}ctx.clip();
  const im=imageFor(art.art),sz=realmImageSize(im);
  if(sz.w&&sz.h){const scale=Math.max(w/sz.w,h/sz.h)*Number(art.zoom||1),iw=sz.w*scale,ih=sz.h*scale;ctx.drawImage(im,x+(w-iw)/2+(iw-w)/2*Number(art.x||0)/100,y+(h-ih)/2+(ih-h)/2*Number(art.y||0)/100,iw,ih)}
  else{const grd=ctx.createLinearGradient(x,y,x+w,y+h);grd.addColorStop(0,'#26343a');grd.addColorStop(1,'#4b5a50');ctx.fillStyle=grd;ctx.fillRect(x,y,w,h);ctx.strokeStyle='#d7ccaa44';ctx.lineWidth=2;ctx.strokeRect(x+18,y+18,Math.max(0,w-36),Math.max(0,h-36));realmText(ctx,label.toUpperCase(),x+w/2,y+h/2,Math.max(20,w-40),42,'#e1dac4',titleFont)}
@@ -76,7 +76,7 @@ function realmDrawActions(ctx,items,x,panelW,y,ink,locked=false){
  if(!items.length)return;
  const left=x+50,right=x+panelW-18-(locked?(items.length===2?110:items.length>=3?70:0):0);
  const geom=realmRowGeometry(items.length,left,right,{locked,panelWidth:panelW});
- const background={color:effectiveRealmColors().bg,opacity:100};
+ const background=printRenderOptions?.transparent?null:{color:effectiveRealmColors().bg,opacity:100};
  geom.centers.forEach((cx,i)=>realmActionSymbol(ctx,items[i],cx,y,geom.diameter,ink,background))
 }
 // Both Realm frames use the same line spacing and therefore the same physical
@@ -111,14 +111,13 @@ function realmDrawBackFrame(ctx,ink){
 function renderRealm(target=realmCanvas){
  const ctx=target.getContext('2d'),r=realmData(),colors=effectiveRealmColors(),panelW=realmPanelWidth();
  if(target.width!==REALM_W)target.width=REALM_W;if(target.height!==REALM_H)target.height=REALM_H;
- ctx.clearRect(0,0,REALM_W,REALM_H);ctx.fillStyle=colors.bg;ctx.fillRect(0,0,REALM_W,REALM_H);
- realmTexture(ctx,[0,0,REALM_W,REALM_H]);
+ ctx.clearRect(0,0,REALM_W,REALM_H);if(!printRenderOptions?.transparent){ctx.fillStyle=colors.bg;ctx.fillRect(0,0,REALM_W,REALM_H);realmTexture(ctx,[0,0,REALM_W,REALM_H]);}
  // Portrait retains its dimensions at all location counts.
  realmArtwork(ctx,r.portrait,0,0,REALM_PORTRAIT_W,REALM_H,0,'Villain portrait');
  const shade=ctx.createLinearGradient(0,0,0,185);shade.addColorStop(0,'#000b');shade.addColorStop(1,'#0000');ctx.fillStyle=shade;ctx.fillRect(0,0,REALM_PORTRAIT_W,185);
  realmText(ctx,(project.name.trim()||'Villain Name').toUpperCase(),361,69,660,52,colors.ink);
  // The objective and optional label bands use the same recolored texture.
- const fill=(x,y,w,h)=>{ctx.fillStyle=colors.bg;ctx.fillRect(x,y,w,h);realmTexture(ctx,[x,y,w,h])};
+ const fill=(x,y,w,h)=>{if(printRenderOptions?.transparent)return;ctx.fillStyle=colors.bg;ctx.fillRect(x,y,w,h);realmTexture(ctx,[x,y,w,h])};
  fill(65,791,574,429);
  if(r.upperLabel.trim()){fill(65,748,574,43);realmText(ctx,r.upperLabel.toUpperCase(),352,781,560,43,colors.ink)}
  if(r.lowerLabel.trim()){fill(65,1220,574,55);realmText(ctx,r.lowerLabel.toUpperCase(),352,1237,560,43,colors.ink)}
@@ -131,8 +130,8 @@ function renderRealm(target=realmCanvas){
   const l=r.locations[i],x=REALM_PORTRAIT_W+i*panelW,artX=x+34,artW=panelW-36;
   realmArtwork(ctx,l,artX,REALM_ART_TOP,artW,REALM_ART_H,33,'Location artwork');
   ctx.save();realmRounded(ctx,artX,REALM_ART_TOP,artW,REALM_ART_H,33);ctx.clip();
-  if(layers.realmUpperMask&&r.upperBackground.opacity>0){ctx.globalAlpha=r.upperBackground.opacity/100;realmSlice(ctx,tintedLayer('realmUpperMask',r.upperBackground.color),x,0,panelW,REALM_H);ctx.globalAlpha=1}
-  else if(!layers.realmUpperMask){ctx.fillStyle=r.upperBackground.color;ctx.globalAlpha=r.upperBackground.opacity/100;ctx.fillRect(artX,REALM_ART_TOP,artW,315);ctx.globalAlpha=1}
+  if(!printRenderOptions?.transparent&&layers.realmUpperMask&&r.upperBackground.opacity>0){ctx.globalAlpha=r.upperBackground.opacity/100;realmSlice(ctx,tintedLayer('realmUpperMask',r.upperBackground.color),x,0,panelW,REALM_H);ctx.globalAlpha=1}
+  else if(!printRenderOptions?.transparent&&!layers.realmUpperMask){ctx.fillStyle=r.upperBackground.color;ctx.globalAlpha=r.upperBackground.opacity/100;ctx.fillRect(artX,REALM_ART_TOP,artW,315);ctx.globalAlpha=1}
   realmDrawActions(ctx,l.upper,x,panelW,265,colors.gold,false);
   realmDrawActions(ctx,l.lower,x,panelW,861,colors.gold,l.locked);ctx.restore();
   if(layers.realmLocationFrame)realmSlice(ctx,tintedLayer('realmLocationFrame',colors.gold),x,0,panelW,REALM_H);

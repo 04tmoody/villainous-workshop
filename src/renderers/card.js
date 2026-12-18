@@ -186,22 +186,20 @@ function drawActionAbility(source,top,bottom,preferredCenter){
 
 function draw(){
   const A=CARD_LAYOUT.artworkHeight,base=A+40,usePSD=psdReady,fate=val('cardMode')==='fate';
+  const printTransparent=!!printRenderOptions?.transparent,showPrintArtwork=printRenderOptions?.artwork!==false;
   const background=fate?'#f0ede4':val('bg');
   const divider=usePSD?A+(1256-970)/(2044-970)*(H-A):A+149;
   g.clearRect(0,0,W,H);
   let artGradient=g.createLinearGradient(0,0,W,A);artGradient.addColorStop(0,'#202c35');artGradient.addColorStop(1,'#53615c');
-  g.fillStyle=artGradient;g.fillRect(0,0,W,A);
+  if(!printTransparent)g.fillStyle=artGradient,g.fillRect(0,0,W,A);
   if(!art.naturalWidth){g.save();g.strokeStyle='#c9cfb855';g.lineWidth=2;g.strokeRect(24,24,W-48,A-48);text('YOUR ARTWORK',W/2,A/2-12,30,'#eae6d7',titleFont);text('Upload an image to begin',W/2,A/2+29,23,'#d5d8cc');g.restore()}
-  if(art.complete&&art.naturalWidth){
+  if(showPrintArtwork&&art.complete&&art.naturalWidth){
     g.save();g.beginPath();g.rect(0,0,W,A);g.clip();
     const scale=Math.max(W/art.naturalWidth,A/art.naturalHeight)*+val('zoom'),w=art.naturalWidth*scale,h=art.naturalHeight*scale;
     g.drawImage(art,(W-w)/2+(w-W)/2*+val('x')/100,(A-h)/2+(h-A)/2*+val('y')/100,w,h);g.restore();
   }
-  g.fillStyle=background;g.fillRect(0,A,W,H-A);
-  if(usePSD&&fate){g.drawImage(layers.fateTexture,0,A,W,H-A);}
-  else if(usePSD){
-    g.save();g.globalCompositeOperation='soft-light';g.globalAlpha=.9;g.drawImage(layers.villainTexture,0,A,W,H-A);g.restore();
-  }else{
+  if(!printTransparent)g.fillStyle=background,g.fillRect(0,A,W,H-A);
+  if(!printTransparent&&!usePSD){
     const shade=g.createRadialGradient(375,760,50,375,760,490);shade.addColorStop(0,'#ffffff0b');shade.addColorStop(1,'#00000035');g.fillStyle=shade;g.fillRect(0,A,W,H-A);
   }
   // Calculate the label before drawing the border, so long or dual types never overlap it.
@@ -280,19 +278,19 @@ function draw(){
   if(!renderValues){  $('rulesFeedback').className=warning?'warning':'';
   $('rulesFeedback').textContent=warning?'Ability is dense ('+lines.length+' lines, '+size+' px). Consider shortening it to meet the charter guidelines.':lines.length+' '+(lines.length===1?'line':'lines')+' · '+size+' px · '+maxLineWidth+' px wide';}
   }
-  if(!usePSD){g.fillStyle=background;g.fillRect((W-typeWidth)/2,987,typeWidth,50)}
+  if(!usePSD&&!printTransparent){g.fillStyle=background;g.fillRect((W-typeWidth)/2,987,typeWidth,50)}
   renderRuns(typeRuns,(W-measureRuns(typeRuns,typeSize))/2,typeY,typeSize);
   if(val('cost')){
     if(usePSD){
       const w=W*320/1440,h=H*304/2044;
-      drawTinted('costFill',background,0,0,w,h);drawTinted('costOutline',val('gold'),0,0,w,h);
+      if(!printTransparent)drawTinted('costFill',background,0,0,w,h);drawTinted('costOutline',val('gold'),0,0,w,h);
       text(val('cost'),W*186/1440,H*194/2044+1,56,val('gold'),bodyFont,600);
     }else{g.strokeStyle=val('gold');path([[93,0],[93,48]]);emblem(93,94,54,val('cost'),false)}
   }
   if(val('strength')){
     if(usePSD){
       const w=W*290/1440,y=A+(1761-970)/(2044-970)*(H-A),h=H-y;
-      if(fate)g.drawImage(layers.strengthFate,0,y,w,h);else drawTinted('strengthFill',background,0,y,w,h);drawTinted('strengthOutline',val('gold'),0,y,w,h);
+      if(fate){if(!printTransparent)g.drawImage(layers.strengthFate,0,y,w,h)}else if(!printTransparent)drawTinted('strengthFill',background,0,y,w,h);drawTinted('strengthOutline',val('gold'),0,y,w,h);
       text(val('strength'),W*CARD_LAYOUT.strengthCenterX/1440+CARD_LAYOUT.strengthNudgeX,y+h*CARD_LAYOUT.strengthCenterY+CARD_LAYOUT.strengthNudgeY,55,val('gold'),bodyFont,600);
     }else emblem(72,977,59,val('strength'),true);
   }

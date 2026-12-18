@@ -20,6 +20,7 @@
     "src/editors/tiles.js",
     "src/editors/tile-templates.js",
     "src/editors/tile-template-properties.js",
+    "src/editors/print.js",
     "src/core/zip.js",
     "src/core/project-format.js",
     "src/core/export.js",
@@ -53,6 +54,7 @@
     "src/views/realm.html",
     "src/views/card-editor.html",
     "src/views/tiles.html",
+    "src/views/print.html",
     "src/views/status.html"
   ]
 }
