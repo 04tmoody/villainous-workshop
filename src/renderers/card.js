@@ -1,5 +1,5 @@
 function drawCardTitle(name,A,divider,usePSD){
-  const maxW=630,defaultSize=CARD_LAYOUT.titleSize,center=(usePSD?(A+38+divider)/2:A+103)+CARD_LAYOUT.titleOffset;
+  const maxW=630,defaultSize=Math.min(100,Math.max(12,+val('titleFontSize')||CARD_LAYOUT.titleSize)),lineSpacing=Math.min(1.5,Math.max(.7,+val('titleLineSpacing')||.95)),center=(usePSD?(A+38+divider)/2:A+103)+CARD_LAYOUT.titleOffset+(+val('titleVerticalOffset')||0);
   g.font=fontSpec(defaultSize,titleFont);
   const natural=g.measureText(name).width;
   let lines=[name],size=defaultSize,leading=0;
@@ -9,7 +9,7 @@ function drawCardTitle(name,A,divider,usePSD){
       // Two balanced lines within the existing title band; the divider never moves.
       // Leave a little breathing room above and below wrapped titles so the
       // glyphs stay inside the calibrated title band.
-      const available=Math.max(20,divider-8-(A+43)),maxSize=Math.min(defaultSize,Math.floor(available/2.08));
+      const available=Math.max(20,divider-8-(A+43)),maxSize=Math.min(defaultSize,Math.floor(available/(2.08*lineSpacing)));
       let best=null;
       for(let i=1;i<words.length;i++){
         const a=words.slice(0,i).join(' '),b=words.slice(i).join(' ');
@@ -23,7 +23,7 @@ function drawCardTitle(name,A,divider,usePSD){
   }
   g.font=fontSpec(size,titleFont);
   while(size>1&&lines.some(l=>g.measureText(l).width>maxW)){size--;g.font=fontSpec(size,titleFont)}
-  if(lines.length===2)leading=size*.95;
+  if(lines.length===2)leading=size*lineSpacing;
   g.fillStyle=val('ink');g.textAlign='center';g.textBaseline='middle';
   const centerY=lines.length===2?Math.min(divider-8-size*.5-leading/2,Math.max(A+43+size*.5+leading/2,center))+1:center;
   lines.forEach((l,i)=>g.fillText(l,W/2,centerY+(i-(lines.length-1)/2)*leading,maxW));
@@ -88,7 +88,7 @@ function parseActionAbility(source){
 }
 
 function layoutActionAbility(blocks,size,width,iconScale){
-  const ratio=size/CARD_LAYOUT.abilitySize,lineH=size*1.23;
+  const ratio=size/CARD_LAYOUT.abilitySize,lineH=size*(+val('abilityLineSpacing')||1.23);
   g.font=fontSpec(size,bodyFont);const space=g.measureText(' ').width;
   const gap=(a,b)=>a?.action||b?.action?Math.max(space,size*.38):space;
   function measure(token,iconH){
@@ -115,7 +115,7 @@ function layoutActionAbility(blocks,size,width,iconScale){
     }
     finish();return rows;
   }
-  function stack(rows){return rows.reduce((s,r)=>s+r.h,0)+Math.max(0,rows.length-1)*size*.08}
+  function stack(rows){return rows.reduce((s,r)=>s+r.h,0)+Math.max(0,rows.length-1)*size*.08*(+val('abilityLineSpacing')||1)}
   const result=[];
   for(const block of blocks){
     if(block.kind==='gap'){result.push({kind:'gap',h:size*.47,w:0});continue}
@@ -136,7 +136,8 @@ function layoutActionAbility(blocks,size,width,iconScale){
 function drawActionAbility(source,top,bottom,preferredCenter){
   const parsed=parseActionAbility(source),maxHeight=bottom-top;
   let layout=null,fit=false;
-  outer:for(let size=CARD_LAYOUT.abilitySize;size>=1;size--){
+  const preferredSize=Math.min(100,Math.max(12,+val('abilityFontSize')||CARD_LAYOUT.abilitySize));
+  outer:for(let size=preferredSize;size>=1;size--){
     // Use full-size icons at the default width first, then widen if needed.
     for(const scale of [1,.88,.76,.64,.52]){
       for(let width=CARD_LAYOUT.abilityWidth;;width=Math.min(CARD_LAYOUT.abilityMaxWidth,width+CARD_LAYOUT.abilityWidthStep)){
@@ -199,7 +200,10 @@ function draw(){
     g.drawImage(art,(W-w)/2+(w-W)/2*+val('x')/100,(A-h)/2+(h-A)/2*+val('y')/100,w,h);g.restore();
   }
   if(!printTransparent)g.fillStyle=background,g.fillRect(0,A,W,H-A);
-  if(!printTransparent&&!usePSD){
+  if(!printTransparent&&usePSD&&fate){g.drawImage(layers.fateTexture,0,A,W,H-A);}
+  else if(!printTransparent&&usePSD){
+    g.save();g.globalCompositeOperation='soft-light';g.globalAlpha=.9;g.drawImage(layers.villainTexture,0,A,W,H-A);g.restore();
+  }else if(!printTransparent){
     const shade=g.createRadialGradient(375,760,50,375,760,490);shade.addColorStop(0,'#ffffff0b');shade.addColorStop(1,'#00000035');g.fillStyle=shade;g.fillRect(0,A,W,H-A);
   }
   // Calculate the label before drawing the border, so long or dual types never overlap it.
@@ -230,7 +234,7 @@ function draw(){
   const rulesBottom=H-CARD_LAYOUT.abilityBottomPadding;
   // Retain the previous optical center for short Abilities. Expanded text blocks may
   // move only enough to fit inside the larger box; Strength never affects layout.
-  const preferredCenter=(divider+28+H-132)/2+CARD_LAYOUT.abilityOffset;
+  const preferredCenter=(divider+28+H-132)/2+CARD_LAYOUT.abilityOffset+(+val('abilityVerticalOffset')||0);
   const maxRulesHeight=rulesBottom-rulesTop;
   if(/\[\[[^\]\n]+\]\]/.test(val('rules'))||val('rules').split(/\r\n?|\n/).some(isAbilityDivider)){
     drawActionAbility(val('rules'),rulesTop,rulesBottom,preferredCenter);
@@ -255,24 +259,25 @@ function draw(){
   // lines at the current size before reducing the font by one pixel.
   const preferredWidth=CARD_LAYOUT.abilityWidth;
   const widthLimit=CARD_LAYOUT.abilityMaxWidth;
-  let size=CARD_LAYOUT.abilitySize,lines=[],space=0,maxLineWidth=preferredWidth,fit=false;
-  for(let candidateSize=CARD_LAYOUT.abilitySize;candidateSize>=1;candidateSize--){
+  let size=Math.min(100,Math.max(12,+val('abilityFontSize')||CARD_LAYOUT.abilitySize)),lines=[],space=0,maxLineWidth=preferredWidth,fit=false;
+  for(let candidateSize=size;candidateSize>=1;candidateSize--){
     const measured=measureAbilityTokens(candidateSize);
     for(let width=preferredWidth;;width=Math.min(widthLimit,width+CARD_LAYOUT.abilityWidthStep)){
       size=candidateSize;space=measured.space;maxLineWidth=width;lines=wrapAbility(measured,width);
-      fit=lines.length*size*1.23<=maxRulesHeight&&lines.every(l=>l.width<=width);
+      fit=lines.length*size*(+val('abilityLineSpacing')||1.23)<=maxRulesHeight&&lines.every(l=>l.width<=width);
       if(fit||width>=widthLimit)break;
     }
     if(fit)break;
   }
-  const halfHeight=lines.length*size*1.23/2;
+  const lineSpacing=Math.min(1.5,Math.max(.7,+val('abilityLineSpacing')||1.23));
+  const halfHeight=lines.length*size*lineSpacing/2;
   const ruleCenter=halfHeight*2<=maxRulesHeight
     ?Math.max(rulesTop+halfHeight,Math.min(preferredCenter,rulesBottom-halfHeight))
     :(rulesTop+rulesBottom)/2;
-  let yy=ruleCenter-(lines.length-1)*size*1.23/2;
+  let yy=ruleCenter-(lines.length-1)*size*lineSpacing/2+(+val('abilityVerticalOffset')||0);
   // The expanded Ability area may overlap the Strength emblem, but not the type label.
   g.save();g.beginPath();g.rect((W-maxLineWidth)/2,rulesTop,maxLineWidth,maxRulesHeight);g.clip();
-  for(const line of lines){let xx=(W-line.width)/2;for(const word of line.words){renderRuns(word.runs,xx,yy,size);xx+=word.w+space}yy+=size*1.23}
+  for(const line of lines){let xx=(W-line.width)/2;for(const word of line.words){renderRuns(word.runs,xx,yy,size);xx+=word.w+space}yy+=size*lineSpacing}
   g.restore();
   const warning=size<31||lines.length>8||!fit;
   if(!renderValues){  $('rulesFeedback').className=warning?'warning':'';

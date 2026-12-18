@@ -62,5 +62,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .print-sheet.print-realm{padding:.25in .05in;grid-template-columns:4.2in;grid-template-rows:10.5in;align-content:start;justify-content:center}.print-realm-part img{width:4.2in;height:10.5in}
 .crop-marks::before{border:1px dashed #0006}.print-sheet{page-break-after:always;break-inside:avoid;page-break-inside:avoid}.print-sheet + .print-sheet{page-break-before:always;break-before:page}
 .print-sheet{position:relative}.print-page-guides{display:none;position:absolute;inset:0;z-index:4;pointer-events:none}.crop-guides-enabled .print-page-guides{display:block}.print-page-guides i{position:absolute;display:block;opacity:.42}.print-guide-v{top:0;bottom:0;border-left:1px dashed #000}.print-guide-h{left:0;right:0;border-top:1px dashed #000}
+.image-drop-active{outline:2px dashed var(--accent,#ae8750);outline-offset:3px}
+.image-drop-status{display:block;color:#8b3f2f;margin-top:4px}
 @page{size:Letter;margin:0}
 @media print{body.printing .print-preview{display:block!important}.print-sheet{margin:0;display:grid}}

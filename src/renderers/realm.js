@@ -16,7 +16,7 @@ function realmText(ctx,t,x,y,w,size,ink,font=titleFont,bold=false){
 function realmWrappedObjective(ctx,text,x,top,w,h,ink){
  const source=String(text||'').trim();if(!source)return;
  let chosen=null;
- for(let size=48;size>=1;size--){
+ for(let size=42;size>=1;size--){
   ctx.font=realmFont(size,bodyFont);const lines=[];
   for(const paragraph of source.split(/\r?\n/)){
    let line='';

@@ -1,4 +1,6 @@
 function setValue(id,value){$(id).value=String(value??'')}
+function applyTypography(typography){const t={...defaultTypography(),...(typography||{})};for(const k of Object.keys(t))setValue(k,t[k])}
+function readTypography(){return Object.fromEntries(Object.keys(defaultTypography()).map(k=>[k,val(k)]))}
 function applyOrnament(orn){for(const k of ORNAMENT_KEYS)setValue(k,orn[k]);for(const k of ORNAMENT_FLAGS)$(k).checked=!!orn[k];customOrnament=maskFor(orn.asset);$('ornamentUpload').value='';updateOrnamentControls()}
 function readOrnament(){const out={};for(const k of ORNAMENT_KEYS)out[k]=val(k);for(const k of ORNAMENT_FLAGS)out[k]=$(k).checked;out.asset=customOrnament?(maskIds.get(customOrnament)||putAsset(customOrnament.toDataURL('image/png'),customOrnament)):null;return out}
 function applyColors(co){for(const k of ['bg','gold','ink','preset'])setValue(k,co[k]);$('bgControl').hidden=val('cardMode')==='fate';$('paletteColors').className='palette-colors'+(val('cardMode')==='fate'?' fate':'')}
@@ -15,7 +17,7 @@ function setEditorView(kind,deck,card=null){
  $('overrideColors').checked=isProject||!!(isCard?card.colors:project.decks[deck].colors);
  $('overrideOrnaments').checked=isProject||!!(isCard?card.ornament:project.decks[deck].ornament);
  $('colorControls').hidden=!$('overrideColors').checked;$('ornamentControls').hidden=!$('overrideOrnaments').checked;
- setValue('cardMode',deckMode(deck));for(const k of CARD_KEYS)setValue(k,sample[k]);setValue('quantity',sample.quantity);$('autoHighlight').checked=sample.autoHighlight;
+ setValue('cardMode',deckMode(deck));for(const k of CARD_KEYS)setValue(k,sample[k]);setValue('quantity',sample.quantity);$('autoHighlight').checked=sample.autoHighlight;applyTypography(sample.typography);
  $('upload').value='';$('artStatus').textContent=sample.art?'Artwork loaded.':'';art=imageFor(sample.art);
  if(isProject){const co=project.settings.colors;setValue('projectNameEdit',project.name);setValue('villainTargetEdit',project.decks.villain.target);setValue('fateTargetEdit',project.decks.fate.target);setValue('projectFateInk',co.fateInk);applyColors({bg:co.bg,gold:co.gold,ink:co.villainInk,preset:co.preset});applyOrnament(project.settings.ornament)}
  else{applyColors(effectiveColors(deck,card));applyOrnament(effectiveOrnament(deck,card))}
@@ -29,7 +31,7 @@ function refreshEditorAppearance(){const kind=editorKind,deck=currentDeck,card=k
 }
 function commit(){if(!editorKind||loading||renderValues)return;
  const deck=currentDeck,card=editorKind==='card'?currentCard():null;
- if(editorKind==='card'&&card){for(const k of CARD_KEYS)card[k]=val(k);card.quantity=bounded(val('quantity'),1,999,1);card.autoHighlight=$('autoHighlight').checked;card.colors=$('overrideColors').checked?readColors():null;card.ornament=$('overrideOrnaments').checked?readOrnament():null;
+ if(editorKind==='card'&&card){for(const k of CARD_KEYS)card[k]=val(k);card.quantity=bounded(val('quantity'),1,999,1);card.autoHighlight=$('autoHighlight').checked;card.typography=readTypography();card.colors=$('overrideColors').checked?readColors():null;card.ornament=$('overrideOrnaments').checked?readOrnament():null;
   $('editorTitle').textContent=labelCard(card);const opt=Array.from($('cardJump').options||$('cardJump').children).find(o=>o.value===card.id);if(opt)opt.textContent=labelCard(card);
  }else if(editorKind==='deck'){const d=project.decks[deck];d.colors=$('overrideColors').checked?readColors():null;d.ornament=$('overrideOrnaments').checked?readOrnament():null}
  else if(editorKind==='project'){project.name=val('projectNameEdit');project.decks.villain.target=bounded(val('villainTargetEdit'),1,999,30);project.decks.fate.target=bounded(val('fateTargetEdit'),1,999,15);project.settings.colors={bg:val('bg'),gold:val('gold'),villainInk:val('ink'),fateInk:val('projectFateInk'),preset:val('preset')};project.settings.ornament=readOrnament()}

@@ -33,6 +33,7 @@
     "src/core/card-back-model.js",
     "src/renderers/card-back.js",
     "src/editors/card-back.js",
+    "src/editors/image-input.js",
     "src/core/decks.js",
     "src/editors/deck-management.js",
     "src/main.js"
