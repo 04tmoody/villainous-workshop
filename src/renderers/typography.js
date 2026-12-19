@@ -46,6 +46,6 @@ function measureRuns(runs,size){let width=0;for(const r of runs){g.font=fontSpec
 function renderRuns(runs,x,y,size){for(const r of runs){g.font=fontSpec(size,bodyFont,r.bold,r.italic);const w=g.measureText(r.text).width;text(r.text,x+w/2,y,size,r.color,bodyFont,r.bold,r.italic);x+=w}return x}
 function emblem(x,y,r,t,star){
   g.save();g.translate(x,y);g.fillStyle=val('cardMode')==='fate'?'#f0ede4':val('bg');g.strokeStyle=val('gold');g.lineWidth=3;
-  for(let j=0;j<2;j++){g.beginPath();const n=star?16:40;for(let i=0;i<n;i++){let a=i*2*Math.PI/n-Math.PI/2,rr=(r-j*8)*(star&&i%2?.76:1);i?g.lineTo(Math.cos(a)*rr,Math.sin(a)*rr):g.moveTo(Math.cos(a)*rr,Math.sin(a)*rr)}g.closePath();if(!j)g.fill();g.stroke()}
+  for(let j=0;j<2;j++){g.beginPath();const n=star?16:40;for(let i=0;i<n;i++){let a=i*2*Math.PI/n-Math.PI/2,rr=(r-j*8)*(star&&i%2?.76:1);i?g.lineTo(Math.cos(a)*rr,Math.sin(a)*rr):g.moveTo(Math.cos(a)*rr,Math.sin(a)*rr)}g.closePath();if(!j){if(printRenderOptions?.transparent){g.save();g.globalCompositeOperation='destination-out';g.fill();g.restore()}else g.fill()}g.stroke()}
   text(t,0,2,r*.95,val('gold'),bodyFont,600);g.restore();
 }

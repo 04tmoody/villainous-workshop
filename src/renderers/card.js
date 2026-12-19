@@ -288,6 +288,7 @@ function draw(){
   if(val('cost')){
     if(usePSD){
       const w=W*320/1440,h=H*304/2044;
+      if(printTransparent){g.save();g.globalCompositeOperation='destination-out';g.drawImage(layers.costFill,0,0,w,h);g.restore()}
       if(!printTransparent)drawTinted('costFill',background,0,0,w,h);drawTinted('costOutline',val('gold'),0,0,w,h);
       text(val('cost'),W*186/1440,H*194/2044+1,56,val('gold'),bodyFont,600);
     }else{g.strokeStyle=val('gold');path([[93,0],[93,48]]);emblem(93,94,54,val('cost'),false)}
@@ -295,6 +296,7 @@ function draw(){
   if(val('strength')){
     if(usePSD){
       const w=W*290/1440,y=A+(1761-970)/(2044-970)*(H-A),h=H-y;
+      if(printTransparent){g.save();g.globalCompositeOperation='destination-out';g.drawImage(fate?layers.strengthFate:layers.strengthFill,0,y,w,h);g.restore()}
       if(fate){if(!printTransparent)g.drawImage(layers.strengthFate,0,y,w,h)}else if(!printTransparent)drawTinted('strengthFill',background,0,y,w,h);drawTinted('strengthOutline',val('gold'),0,y,w,h);
       text(val('strength'),W*CARD_LAYOUT.strengthCenterX/1440+CARD_LAYOUT.strengthNudgeX,y+h*CARD_LAYOUT.strengthCenterY+CARD_LAYOUT.strengthNudgeY,55,val('gold'),bodyFont,600);
     }else emblem(72,977,59,val('strength'),true);
