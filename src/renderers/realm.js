@@ -56,7 +56,7 @@ function realmTexture(ctx,rect){
 const realmIconCache=new WeakMap();
 function realmTintMask(mask,ink){if(!mask)return null;let cached=realmIconCache.get(mask);if(cached?.ink===ink)return cached.canvas;const {w,h}=realmImageSize(mask);if(!w||!h)return null;const canvas=smallCanvas(w,h),ctx=canvas.getContext('2d');ctx.drawImage(mask,0,0);ctx.globalCompositeOperation='source-in';ctx.fillStyle=ink;ctx.fillRect(0,0,w,h);realmIconCache.set(mask,{ink,canvas});return canvas}
 function realmActionSymbol(ctx,name,cx,cy,diameter,ink,background){
- if(printRenderOptions?.transparent){ctx.save();ctx.globalCompositeOperation='destination-out';ctx.beginPath();ctx.arc(cx,cy,diameter/2,0,Math.PI*2);ctx.fill();ctx.restore()}
+ if(printRenderOptions?.transparent){ctx.save();ctx.globalCompositeOperation='destination-out';ctx.globalAlpha=1;ctx.beginPath();ctx.arc(cx,cy,diameter/2+1,0,Math.PI*2);ctx.fill();ctx.restore()}
  if(background){ctx.save();ctx.globalAlpha=background.opacity/100;ctx.fillStyle=background.color;ctx.beginPath();ctx.arc(cx,cy,diameter/2,0,Math.PI*2);ctx.fill();ctx.restore()}
  const action=findAction(name),mask=action&&actionMask(action),im=realmTintMask(mask,ink);
  if(im){const scale=(diameter*0.95)/Math.max(im.width,im.height),w=im.width*scale,h=im.height*scale;ctx.drawImage(im,cx-w/2,cy-h/2,w,h)}
@@ -118,7 +118,7 @@ function renderRealm(target=realmCanvas){
  if(!printRenderOptions?.transparent||printRenderOptions?.artwork!==false){const shade=ctx.createLinearGradient(0,0,0,185);shade.addColorStop(0,'#000b');shade.addColorStop(1,'#0000');ctx.fillStyle=shade;ctx.fillRect(0,0,REALM_PORTRAIT_W,185)}
  realmText(ctx,(project.name.trim()||'Villain Name').toUpperCase(),361,69,660,52,colors.ink);
  // The objective and optional label bands use the same recolored texture.
- const fill=(x,y,w,h)=>{if(printRenderOptions?.transparent){ctx.save();ctx.globalCompositeOperation='destination-out';ctx.fillRect(x,y,w,h);ctx.restore();return}ctx.fillStyle=colors.bg;ctx.fillRect(x,y,w,h);realmTexture(ctx,[x,y,w,h])};
+ const fill=(x,y,w,h)=>{if(printRenderOptions?.transparent){ctx.save();ctx.globalCompositeOperation='destination-out';ctx.globalAlpha=1;ctx.fillRect(x,y,w,h);ctx.restore();return}ctx.fillStyle=colors.bg;ctx.fillRect(x,y,w,h);realmTexture(ctx,[x,y,w,h])};
  fill(65,791,574,429);
  if(r.upperLabel.trim()){fill(65,748,574,43);realmText(ctx,r.upperLabel.toUpperCase(),352,781,560,43,colors.ink)}
  if(r.lowerLabel.trim()){fill(65,1220,574,55);realmText(ctx,r.lowerLabel.toUpperCase(),352,1237,560,43,colors.ink)}
