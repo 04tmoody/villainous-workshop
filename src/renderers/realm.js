@@ -74,7 +74,7 @@ function realmRowGeometry(count,left,right,{locked=false,panelWidth=933}={}){
 }
 function realmDrawActions(ctx,items,x,panelW,y,ink,locked=false){
  if(!items.length)return;
- const left=x+50,right=x+panelW-18-(locked?(items.length===2?110:items.length>=3?70:0):0);
+ const left=x+50,right=x+panelW-18;
  const geom=realmRowGeometry(items.length,left,right,{locked,panelWidth:panelW});
  const background=!printRenderOptions?.transparent||printRenderOptions?.artwork!==false?{color:effectiveRealmColors().bg,opacity:100,texture:true}:null;
  geom.centers.forEach((cx,i)=>realmActionSymbol(ctx,items[i],cx,y,geom.diameter,ink,background))
