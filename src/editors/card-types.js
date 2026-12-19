@@ -23,7 +23,7 @@ function loadCustomTypes(){
       if(!t||!validTypeName(t.name)||!validTypeName(t.plural)||!validColor(t.color))return false;
       const a=t.name.toLowerCase(),b=t.plural.toLowerCase();
       if(used.has(a)||used.has(b))return false;
-      used.add(a);used.add(b);return true;
+      used.add(a);used.add(b);t.doubleType=!!t.doubleType;return true;
     });
   } catch{return []}
 }
@@ -37,7 +37,7 @@ function setupTypeSelectors(){
     const select=$(id),old=select.value;
     select.replaceChildren();
     if(id==='secondaryType'){const option=element('option',null,'None');option.value='';select.append(option)}
-    for(const t of allTypes()){const option=element('option',null,t.name);option.value=t.name;select.append(option)}
+    for(const t of allTypes().filter(t=>id!=='secondaryType'||standardTypes.includes(t)||t.doubleType)){const option=element('option',null,t.name);option.value=t.name;select.append(option)}
     select.value=allTypes().some(t=>t.name===old)?old:id==='type'?'Ally':'';
   }
 }
@@ -60,6 +60,8 @@ function renderTypeControls(){
       customTypes=customTypes.filter(x=>x!==t);saveCustomTypes();setupTypeSelectors();renderTypeControls();draw();
       typeStatus('Removed '+t.name+'.');
     });
+    const double=element('input');double.type='checkbox';double.checked=!!t.doubleType;double.setAttribute('aria-label','Allow '+t.name+' as a second card type');double.addEventListener('change',()=>{t.doubleType=double.checked;saveCustomTypes();setupTypeSelectors();typeStatus((double.checked?'Enabled ':'Disabled ')+t.name+' as a second card type.');draw()});
+    const doubleLabel=element('label','checkline');doubleLabel.append(double,element('span',null,'Allow as second card type'));names.append(doubleLabel);
     row.append(names,color,remove);list.append(row);
   }
 }
@@ -77,13 +79,14 @@ function addCustomType(){
   if(!validColor(color)){typeStatus('Choose a valid color.',true);return}
   if(allTypes().some(t=>t.color.toLowerCase()===color.toLowerCase())){typeStatus('Choose a color different from the other card types.',true);return}
   if(customTypes.length>=60){typeStatus('Remove a custom type before adding another.',true);return}
-  customTypes.push({name,plural,color});saveCustomTypes();setupTypeSelectors();renderTypeControls();
+  customTypes.push({name,plural,color,doubleType:false});saveCustomTypes();setupTypeSelectors();renderTypeControls();
   $('customTypeName').value='';$('customTypePlural').value='';typeStatus(name+' added to both type menus and automatic highlighting.');draw();
 }
 $('addCustomType').addEventListener('click',addCustomType);
 $('customTypeName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addCustomType()}});
 $('customTypePlural').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addCustomType()}});
 setupTypeSelectors();renderTypeControls();
+typeStatus('Custom types are available as primary types by default. Enable “Allow as second card type” for double card types.');
 function selectedTypes(){
   return [...new Set([val('type'),val('secondaryType')].filter(Boolean))].map(typeByName).filter(Boolean);
 }
