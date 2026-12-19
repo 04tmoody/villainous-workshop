@@ -23,7 +23,7 @@ function loadCustomTypes(){
       if(!t||!validTypeName(t.name)||!validTypeName(t.plural)||!validColor(t.color))return false;
       const a=t.name.toLowerCase(),b=t.plural.toLowerCase();
       if(used.has(a)||used.has(b))return false;
-      used.add(a);used.add(b);return true;
+      used.add(a);used.add(b);t.doubleType=!!t.doubleType;return true;
     });
   } catch{return []}
 }
@@ -48,6 +48,9 @@ function renderTypeControls(){
     dot.style.background=t.color;badge.title=t.color;badge.append(dot,element('span',null,t.name));standards.append(badge);
   }
   const list=$('customTypeList');list.replaceChildren();
+  const doubleTypes=element('input');doubleTypes.type='checkbox';doubleTypes.checked=!!globalThis.project?.settings?.allowDoubleCardTypes;doubleTypes.setAttribute('aria-label','Enable double card types');
+  doubleTypes.addEventListener('change',()=>{if(!globalThis.project)return;project.settings.allowDoubleCardTypes=doubleTypes.checked;updateDoubleTypeControls();dirty();draw();typeStatus(doubleTypes.checked?'Double card types enabled.':'Double card types disabled.')});
+  const doubleTypesLabel=element('label','checkline');doubleTypesLabel.append(doubleTypes,element('span',null,'Enable double card types'));list.append(doubleTypesLabel);
   for(const t of customTypes){
     const row=element('div','custom-type-row'),names=element('div','type-names',t.name);
     names.append(element('small',null,'Plural: '+t.plural));
@@ -77,13 +80,15 @@ function addCustomType(){
   if(!validColor(color)){typeStatus('Choose a valid color.',true);return}
   if(allTypes().some(t=>t.color.toLowerCase()===color.toLowerCase())){typeStatus('Choose a color different from the other card types.',true);return}
   if(customTypes.length>=60){typeStatus('Remove a custom type before adding another.',true);return}
-  customTypes.push({name,plural,color});saveCustomTypes();setupTypeSelectors();renderTypeControls();
+  customTypes.push({name,plural,color,doubleType:false});saveCustomTypes();setupTypeSelectors();renderTypeControls();
   $('customTypeName').value='';$('customTypePlural').value='';typeStatus(name+' added to both type menus and automatic highlighting.');draw();
 }
 $('addCustomType').addEventListener('click',addCustomType);
 $('customTypeName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addCustomType()}});
 $('customTypePlural').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addCustomType()}});
 setupTypeSelectors();renderTypeControls();
+typeStatus('Enable double card types to show the optional second type field.');
+function updateDoubleTypeControls(){const enabled=!!globalThis.project?.settings?.allowDoubleCardTypes,select=$('secondaryType');if(!select)return;select.hidden=!enabled;if(select.previousElementSibling?.tagName==='LABEL')select.previousElementSibling.hidden=!enabled}
 function selectedTypes(){
-  return [...new Set([val('type'),val('secondaryType')].filter(Boolean))].map(typeByName).filter(Boolean);
+  return [...new Set([val('type'),globalThis.project?.settings?.allowDoubleCardTypes?val('secondaryType'):''].filter(Boolean))].map(typeByName).filter(Boolean);
 }
